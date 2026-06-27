@@ -1,9 +1,4 @@
 import json
-import os
-import sys
-
-
-
 
 
 def build_index(target_dir, index_file_path, ignore):
@@ -20,5 +15,5 @@ def build_index(target_dir, index_file_path, ignore):
         print("Error: That file already exists! Aborting to protect data.")
         return 1
     
-def createDictionary():
+def createDictionary(index_file_path, ignore):
     pass
