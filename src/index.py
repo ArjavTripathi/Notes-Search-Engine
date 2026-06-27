@@ -1,25 +1,12 @@
 import json
 import os
 import sys
-from dotenv import load_dotenv
-from pathlib import Path
-from typing import List
 
-load_dotenv()
 
-def build_index():
-    dir_setting = os.getenv("Directory")
-    index_setting = os.getenv("IndexFile")
-    
-    if not dir_setting or not index_setting:
-        print("Error: 'Directory' or 'IndexFile' missing from .env configuration.")
-        sys.exit(1)
-        
-    target_dir = Path(dir_setting)
-    index_file_path = target_dir / index_setting
-    
-    ignore = {".obsidian", "Images"}
 
+
+
+def build_index(target_dir, index_file_path, ignore):
     if index_file_path.is_file():
         return 1
         
@@ -32,3 +19,6 @@ def build_index():
     except FileExistsError:
         print("Error: That file already exists! Aborting to protect data.")
         return 1
+    
+def createDictionary():
+    pass
